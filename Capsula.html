@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cápsula del Tiempo</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(circle at top,#29205c,#090d20 70%);
+ color:white;
+ min-height:100vh;
+}
+header{
+ text-align:center;
+ padding:45px 15px;
+ background:linear-gradient(120deg,#101c45,#30205f);
+ border-bottom:2px solid #00eaff;
+}
+header h1{
+ color:#00eaff;
+ font-size:clamp(28px,6vw,45px);
+ text-shadow:0 0 15px #00eaff;
+}
+header p{color:#c6d8ff}
+.container{max-width:1100px;margin:auto;padding:22px}
+h2{color:#00eaff}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.card,.panel{
+ background:#151d3c;
+ border:1px solid #354b83;
+ border-radius:15px;
+ padding:20px;
+ box-shadow:0 0 15px #0005;
+}
+.card{transition:.3s}
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#00eaff;
+ box-shadow:0 0 18px #00eaff55;
+}
+.card h3{color:#8c9dff}
+button{
+ border:0;
+ border-radius:8px;
+ padding:12px 17px;
+ margin:5px 3px;
+ background:linear-gradient(90deg,#00c9e8,#7963ff);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{filter:brightness(1.2)}
+iframe{
+ width:100%;
+ height:650px;
+ background:white;
+ border:2px solid #00eaff;
+ border-radius:12px;
+}
+footer{text-align:center;padding:25px;color:#aebce4}
+.small{color:#aebce4;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>⏳ CÁPSULA DEL TIEMPO</h1>
+ <p>Un universo de proyectos, recuerdos e innovación</p>
+ <p>✦ DISEÑAR · CREAR · INNOVAR ✦</p>
+</header>
+
+<main class="container">
+
+ <h2>▸ Selecciona una actividad</h2>
+
+ <div class="grid" id="proyectos"></div>
+
+ <section class="panel" style="margin-top:25px">
+  <h2>🎬 Enlace externo</h2>
+  <p>Enlace que agregaste a tu cápsula:</p>
+  <button onclick="abrirEnlace()">Abrir enlace</button>
+  <p class="small">Se abrirá en otra pestaña. Ten precaución con páginas externas y anuncios.</p>
+ </section>
+
+ <section class="panel" style="margin-top:25px">
+  <h2 id="tituloVista">🖥️ Vista del proyecto</h2>
+  <button onclick="volverMenu()">← Volver al menú</button>
+  <iframe id="visor" title="Proyecto seleccionado"
+   sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+ </section>
+
+</main>
+
+<footer>
+ <h3>⏳ CÁPSULA DEL TIEMPO DIGITAL</h3>
+ <p>Todos tus proyectos en un solo lugar.</p>
+ <p>Diseñar · Crear · Aprender · Recordar</p>
+</footer>
+
+<script>
+
+// ENLACE EXTERNO
+const enlaceExterno =
+"https://wv3.cuevana3.eu/ver-pelicula/john-wick-4";
+
+function abrirEnlace(){
+ window.open(enlaceExterno,"_blank","noopener,noreferrer");
+}
+
+// CONTENIDO DE LOS PROYECTOS
+const proyectos=[
+
+{
+ nombre:"🎄 Carta Navideña para Luis",
+ html:`<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carta Navideña para Luis</title>
+<style>
+body{
+ margin:0;text-align:center;font-family:Arial;
+ background:linear-gradient(#064b35,#09291e);
+ color:white;padding:25px;min-height:100vh
+}
+h1{color:#ffe89b}
+.carta{
+ max-width:550px;margin:30px auto;padding:25px;
+ background:#fff8e7;color:#25442d;
+ border-radius:15px;line-height:1.7;
+ box-shadow:0 0 25px #0008
+}
+.sobre{font-size:85px;margin:20px;animation:flotar 2s infinite alternate}
+@keyframes flotar{to{transform:translateY(-10px)}}
+button{
+ padding:14px 25px;border:0;border-radius:25px;
+ background:#d52c3c;color:white;font-weight:bold;cursor:pointer
+}
+#contenido{display:none}
+</style>
+</head>
+<body>
+<h1>🎄 Feliz Navidad 🎄</h1>
+<p>Una pequeña sorpresa para alguien especial</p>
+<div class="sobre">💌</div>
+<h2>🎁 Para Luis</h2>
+<p>Hay una carta esperando por ti...</p>
+<button onclick="abrir()">ABRIR CARTA</button>
+
+<div class="carta" id="contenido">
+<h2>🎄 Querido Luis 🎄</h2>
+<p>En esta Navidad quiero desearte momentos llenos de alegría, tranquilidad y felicidad.</p>
+<p>Que cada luz de Navidad ilumine tus días y que nunca te falten motivos para sonreír, personas que te aprecien y sueños por cumplir.</p>
+<p>Espero que esta temporada esté llena de buenos recuerdos, abrazos sinceros y momentos que puedas guardar siempre en tu corazón.</p>
+<p>Gracias por ser parte de este año. Deseo que el próximo venga acompañado de nuevas oportunidades, éxitos y muchas cosas bonitas.</p>
+<p>¡Que tengas una Navidad increíble y un Año Nuevo lleno de bendiciones!</p>
+<p>Con cariño ❤️<br>Alguien que te desea lo mejor.</p>
+<h2>🎅 ¡Feliz Navidad, Luis! 🎅</h2>
+</div>
+<p>✨ La magia de la Navidad está en los pequeños detalles ✨</p>
+<script>
+function abrir(){
+ document.getElementById("contenido").style.display="block";
+}
+<\/script>
+</body>
+</html>`
+},
+
+{
+ nombre:"🤖 Robots de Carreras",
+ html:`<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robots de Carreras</title>
+<style>
+body{font-family:Arial;margin:0;background:#101b35;color:white}
+header{padding:35px;text-align:center;background:#172d56}
+main{max-width:900px;margin:auto;padding:25px}
+h1,h2{color:#55dfff}
+section{background:#1c2c4b;padding:20px;border-radius:12px;margin:20px 0}
+li{margin:12px 0}
+video{width:100%;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>Robots de Carreras (Velocistas)</h1>
+<p>Tecnología, velocidad y programación</p>
+</header>
+<main>
+<section>
+<h2>¿Qué son y cómo funcionan?</h2>
+<p>Los robots de carreras, también conocidos como velocistas o seguidores de línea ultra-rápidos, son dispositivos autónomos diseñados para recorrer un circuito en el menor tiempo posible. Funcionan combinando sensores ópticos que detectan el contraste entre el suelo y la pista, procesadores de alta velocidad que calculan la trayectoria y motores que ajustan la dirección mediante algoritmos de control como PID.</p>
+</section>
+<section>
+<h2>¿Cómo se construyen?</h2>
+<ul>
+<li><strong>Chasis:</strong> Fabricado con materiales ligeros para reducir el peso.</li>
+<li><strong>Motores y ruedas:</strong> Permiten el desplazamiento y control de dirección.</li>
+<li><strong>Sensores:</strong> Detectan la línea del circuito.</li>
+<li><strong>Electrónica y energía:</strong> Microcontroladores y baterías alimentan el sistema.</li>
+</ul>
+</section>
+<section>
+<h2>Principales aplicaciones</h2>
+<p>Además de la competición académica, esta tecnología se aplica en automatización industrial, vehículos autónomos y sistemas de transporte guiado.</p>
+</section>
+<section>
+<h2>Video demostrativo</h2>
+<p>A continuación se muestra nuestro robot:</p>
+<video controls>
+<source src="Robotcito.mp4" type="video/mp4">
+Tu navegador no soporta video HTML5.
+</video>
+<p>El archivo Robotcito.mp4 debe estar junto al archivo de la cápsula.</p>
+</section>
+</main>
+</body>
+</html>`
+},
+
+{
+ nombre:"💀 Ofrenda de Día de Muertos",
+ html:`<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ofrenda de Día de Muertos</title>
+<style>
+body{margin:0;text-align:center;font-family:Arial;color:white;background:#21152f;padding:20px}
+h1{color:#ffae36}
+.juego{max-width:700px;margin:auto;padding:20px;background:#382447;border-radius:15px}
+.ofrenda{background:#70412d;padding:20px;border:8px solid #e6a33b;border-radius:12px;min-height:150px;margin:20px auto}
+.casillas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.casilla{border:2px dashed #ffc65c;border-radius:10px;min-width:100px;min-height:70px;padding:12px}
+.objetos{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.objeto{padding:14px;background:#54366a;border-radius:10px;cursor:pointer;font-size:25px}
+button{padding:12px 20px;background:#ff9f24;color:#28132d;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>💀 Ofrenda de Día de Muertos 💀</h1>
+<p>Encuentra y acomoda los elementos de la ofrenda.</p>
+<div class="juego">
+<h2>Tu ofrenda</h2>
+<div class="ofrenda">
+<div class="casillas">
+<div class="casilla" data-item="🌼">Lugar 1</div>
+<div class="casilla" data-item="🕯️">Lugar 2</div>
+<div class="casilla" data-item="🍞">Lugar 3</div>
+<div class="casilla" data-item="💀">Lugar 4</div>
+</div>
+</div>
+<h2>Elementos disponibles</h2>
+<div class="objetos">
+<div class="objeto" draggable="true" data-item="🌼">🌼</div>
+<div class="objeto" draggable="true" data-item="🕯️">🕯️</div>
+<div class="objeto" draggable="true" data-item="🍞">🍞</div>
+<div class="objeto" draggable="true" data-item="💀">💀</div>
+</div>
+<p id="mensaje">Arrastra cada elemento al lugar correspondiente.</p>
+<button onclick="comprobar()">Comprobar ofrenda</button>
+<button onclick="reiniciar()">Reiniciar</button>
+</div>
+<script>
+let seleccionado=null;
+document.querySelectorAll(".objeto").forEach(obj=>{
+ obj.addEventListener("dragstart",()=>seleccionado=obj.dataset.item);
+ obj.addEventListener("click",()=>{
+  seleccionado=obj.dataset.item;
+  document.getElementById("mensaje").textContent="Seleccionaste "+seleccionado+". Ahora pulsa una casilla.";
+ });
+});
+document.querySelectorAll(".casilla").forEach(c=>{
+ c.addEventListener("dragover",e=>e.preventDefault());
+ c.addEventListener("drop",e=>{e.preventDefault();colocar(c)});
+ c.addEventListener("click",()=>{if(seleccionado)colocar(c)});
+});
+function colocar(c){
+ if(!seleccionado)return;
+ c.textContent=seleccionado;
+ c.dataset.colocado=seleccionado;
+ seleccionado=null;
+}
+function comprobar(){
+ let correctos=0;
+ document.querySelectorAll(".casilla").forEach(c=>{
+  if(c.dataset.colocado===c.dataset.item)correctos++;
+ });
+ document.getElementById("mensaje").textContent=
+ correctos===4?"¡Felicidades! Tu ofrenda está completa. 🎉":
+ "Llevas "+correctos+" de 4 elementos correctos. ¡Sigue intentando!";
+}
+function reiniciar(){
+ document.querySelectorAll(".casilla").forEach((c,i)=>{
+  c.textContent="Lugar "+(i+1);
+  delete c.dataset.colocado;
+ });
+ document.getElementById("mensaje").textContent="¡Inténtalo otra vez!";
+}
+<\/script>
+</body>
+</html>`
+},
+
+{
+ nombre:"🌱 EcoBot - Robótica Ambiental",
+ html:`<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoBot - Proyecto Ambiental</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;color:#24352c;background:#f7ebd5}
+header{background:#173d32;color:white;padding:25px;text-align:center}
+.logo{font-size:35px;font-weight:bold}
+.logo span{color:#8be28b}
+nav{background:#7b3f00;padding:15px;text-align:center}
+nav a{color:white;margin:8px;text-decoration:none;display:inline-block}
+.hero{background:linear-gradient(120deg,#174b3b,#357c4c);color:white;padding:65px 25px;text-align:center}
+.hero h1{font-size:50px}
+.hero span{color:#a5f5a0}
+.btn{display:inline-block;background:#d7a449;color:#272c20;padding:13px 20px;border-radius:8px;text-decoration:none;margin-top:15px}
+.contenedor{max-width:1000px;margin:auto;padding:40px 22px}
+.subtitulo{color:#9a641f;font-weight:bold;letter-spacing:3px}
+.titulo{color:#315b3d;font-size:32px}
+.descripcion{line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
+.robot-card,.componente,.etapa,.funcion,.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.robot-card img,.imagen,.galeria img{width:100%;border-radius:10px;object-fit:cover}
+.robot-card img{height:150px}
+.imagen{max-height:300px}
+.galeria img{height:180px}
+h3{color:#557b37}
+footer{background:#173d32;color:white;padding:30px;text-align:center}
+</style>
+</head>
+<body id="inicio">
+<header>
+<div class="logo">ECO<span>BOT</span> ♻</div>
+<p>Proyecto de innovación y robótica ambiental</p>
+</header>
+<nav>
+<a href="#inicio">Inicio</a><a href="#robots">Robots</a><a href="#creacion">Creación</a><a href="#funciones">Funciones</a><a href="#componentes">Componentes</a><a href="#programacion">Programación</a><a href="#galeria">Galería</a>
+</nav>
+<section class="hero">
+<div>TECNOLOGÍA · AUTOMATIZACIÓN · MEDIO AMBIENTE</div>
+<h1>EL FUTURO<br><span>ES LIMPIO</span></h1>
+<p>EcoBot es un proyecto de robótica que propone una solución inteligente para la recolección de residuos. Mediante sensores, motores y programación, busca transformar la limpieza ambiental en una actividad más tecnológica.</p>
+<a href="#creacion" class="btn">Descubrir el proyecto →</a>
+</section>
+<section class="contenedor">
+<div class="subtitulo">INTRODUCCIÓN</div>
+<h2 class="titulo">Robótica al servicio del planeta</h2>
+<p class="descripcion">La robótica permite crear máquinas capaces de realizar tareas mediante sistemas mecánicos, electrónicos y computacionales. Una de sus aplicaciones es el desarrollo de robots que ayudan a recoger, clasificar y transportar residuos sólidos.<br><br>EcoBot plantea la construcción de un robot móvil que pueda desplazarse por un espacio determinado, detectar basura y almacenarla en un contenedor.</p>
+</section>
+<section class="contenedor" id="robots">
+<div class="subtitulo">REFERENCIAS TECNOLÓGICAS</div>
+<h2 class="titulo">Robots que inspiran a EcoBot</h2>
+<div class="grid">
+<div class="robot-card"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e" alt="Robot humanoide"><h3>Robot humanoide</h3><p>Permite estudiar sensores, movimientos y sistemas de control.</p></div>
+<div class="robot-card"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158" alt="Robot industrial"><h3>Robot industrial</h3><p>Utiliza mecanismos automatizados para manipular objetos.</p></div>
+<div class="robot-card"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="Componentes electrónicos"><h3>Robot móvil</h3><p>Se desplaza utilizando ruedas y sensores para navegar.</p></div>
+</div>
+</section>
+<section class="contenedor" id="creacion">
+<div class="subtitulo">DESARROLLO DEL PROYECTO</div>
+<h2 class="titulo">¿Cómo fue creado EcoBot?</h2>
+<p>El diseño de EcoBot se organiza en diferentes etapas:</p>
+<div class="grid">
+<div class="etapa"><h3>01. Identificación del problema</h3><p>Se identificó la acumulación de basura en espacios públicos.</p></div>
+<div class="etapa"><h3>02. Diseño de la idea</h3><p>Se propuso crear un robot móvil con sistema frontal de recolección.</p></div>
+<div class="etapa"><h3>03. Selección de componentes</h3><p>Se consideraron sensores, motores y una tarjeta de control.</p></div>
+<div class="etapa"><h3>04. Construcción</h3><p>Se plantea fabricar una base resistente para los componentes.</p></div>
+<div class="etapa"><h3>05. Integración</h3><p>Los componentes se conectan a la unidad de control.</p></div>
+<div class="etapa"><h3>06. Pruebas y mejoras</h3><p>Se realizan pruebas de desplazamiento y detección.</p></div>
+</div>
+</section>
+<section class="contenedor" id="funciones">
+<div class="subtitulo">SISTEMA AUTOMATIZADO</div>
+<h2 class="titulo">Funciones principales del robot</h2>
+<div class="grid">
+<div class="funcion"><h3>📡 Detección de residuos</h3><p>Los sensores reconocen objetos cercanos.</p></div>
+<div class="funcion"><h3>🛞 Desplazamiento autónomo</h3><p>Los motores controlan las ruedas para avanzar y girar.</p></div>
+<div class="funcion"><h3>🚧 Evitación de obstáculos</h3><p>El sistema puede detenerse o cambiar de dirección.</p></div>
+<div class="funcion"><h3>🗑️ Recolección de basura</h3><p>Un mecanismo frontal introduce residuos en el contenedor.</p></div>
+<div class="funcion"><h3>🔋 Supervisión de energía</h3><p>Un sistema monitorea el nivel de batería.</p></div>
+</div>
+</section>
+<section class="contenedor" id="componentes">
+<div class="subtitulo">ARQUITECTURA DEL PROTOTIPO</div>
+<h2 class="titulo">Componentes del robot</h2>
+<div class="grid">
+<div class="componente"><h3>🧠 Arduino o ESP32</h3><p>Procesa instrucciones y controla componentes.</p></div>
+<div class="componente"><h3>📡 Sensor ultrasónico</h3><p>Mide la distancia hacia los obstáculos.</p></div>
+<div class="componente"><h3>⚙️ Motores DC</h3><p>Proporcionan movimiento al robot.</p></div>
+<div class="componente"><h3>🔌 Driver de motores</h3><p>Controla el sentido y velocidad de los motores.</p></div>
+<div class="componente"><h3>🗑️ Contenedor</h3><p>Almacena los residuos recolectados.</p></div>
+<div class="componente"><h3>🔋 Batería</h3><p>Suministra energía al sistema.</p></div>
+</div>
+</section>
+<section class="contenedor" id="programacion">
+<div class="subtitulo">LÓGICA DEL SISTEMA</div>
+<h2 class="titulo">¿Cómo se programa?</h2>
+<p>La programación establece las instrucciones que debe seguir el robot. El controlador recibe información de los sensores y determina qué acción realizar.</p>
+<img class="imagen" src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="Electrónica y programación">
+<div class="grid">
+<div class="card"><h3>1️⃣ Leer sensores</h3><p>El programa obtiene información de los objetos cercanos.</p></div>
+<div class="card"><h3>2️⃣ Tomar decisiones</h3><p>El controlador determina si debe avanzar, detenerse o girar.</p></div>
+<div class="card"><h3>3️⃣ Ejecutar acciones</h3><p>Los motores realizan las instrucciones recibidas.</p></div>
+</div>
+</section>
+<section class="contenedor" id="galeria">
+<div class="subtitulo">REFERENCIAS VISUALES</div>
+<h2 class="titulo">Galería de robótica</h2>
+<div class="grid galeria">
+<img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e" alt="Robot">
+<img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158" alt="Automatización">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="Circuitos">
+<img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b" alt="Reciclaje">
+</div>
+</section>
+<section class="contenedor">
+<div class="subtitulo">CONCLUSIÓN</div>
+<h2 class="titulo">Tecnología para un futuro sostenible</h2>
+<p>EcoBot demuestra cómo la robótica puede relacionarse con el cuidado del medio ambiente. A través del diseño de una estructura móvil, la integración de sensores y la programación, es posible plantear un sistema capaz de apoyar la recolección de residuos.</p>
+<a href="#inicio" class="btn">Volver al inicio ↑</a>
+</section>
+<footer>
+<p><strong>ECOBOT</strong> | Proyecto de robótica ambiental</p>
+<p>Diseñar · Construir · Programar · Innovar</p>
+</footer>
+</body>
+</html>`
+}
+
+];
+
+// MOSTRAR LAS TARJETAS
+function mostrarProyectos(){
+ const contenedor=document.getElementById("proyectos");
+ contenedor.innerHTML="";
+
+ proyectos.forEach((p,i)=>{
+  const tarjeta=document.createElement("div");
+  tarjeta.className="card";
+
+  const titulo=document.createElement("h3");
+  titulo.textContent=p.nombre;
+
+  const descripcion=document.createElement("p");
+  descripcion.textContent="Actividad incorporada en la cápsula.";
+
+  const boton=document.createElement("button");
+  boton.textContent="▶ Ejecutar proyecto";
+  boton.onclick=()=>ejecutarProyecto(i);
+
+  tarjeta.append(titulo,descripcion,boton);
+  contenedor.appendChild(tarjeta);
+ });
+}
+
+// EJECUTAR PROYECTO SELECCIONADO
+function ejecutarProyecto(i){
+ const proyecto=proyectos[i];
+ document.getElementById("tituloVista").textContent=
+ "🖥️ "+proyecto.nombre;
+
+ document.getElementById("visor").srcdoc=proyecto.html;
+
+ document.getElementById("visor").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+}
+
+// VOLVER AL MENÚ
+function volverMenu(){
+ document.getElementById("visor").srcdoc="";
+ document.getElementById("tituloVista").textContent=
+ "🖥️ Vista del proyecto";
+
+ document.getElementById("proyectos").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+mostrarProyectos();
+
+</script>
+</body>
+</html>
